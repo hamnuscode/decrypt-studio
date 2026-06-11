@@ -22,53 +22,47 @@ export const PREMISE_POINTS = [
   },
 ] as const;
 
-export const SERVICES_BUILD = {
-  group: "Build",
-  items: [
-    {
-      label: "Web applications",
-      body: "Fast, modern web apps that hold up under real traffic. Built on stacks your team can keep running.",
-    },
-    {
-      label: "Mobile apps",
-      body: "iOS and Android apps people keep on their home screen. Native feel, shared codebase, shipped fast.",
-    },
-    {
-      label: "UI/UX design",
-      body: "Interfaces that explain themselves. We design the whole experience, then build it pixel for pixel.",
-    },
-  ],
-} as const;
+export const SERVICES = [
+  {
+    label: "Full stack applications",
+    body: "Web apps from interface to database. One team owns the whole stack, so nothing gets lost between front and back.",
+  },
+  {
+    label: "High performing websites",
+    body: "Animated, fast sites that pass Core Web Vitals and still feel alive. Motion that loads in milliseconds, not seconds.",
+  },
+  {
+    label: "Landing pages in 24 hours",
+    body: "Distinctive landing pages that do not look generic. Briefed today, live tomorrow.",
+  },
+  {
+    label: "Mobile apps",
+    body: "iOS and Android apps people keep on their home screen. Native feel, shared codebase, shipped fast.",
+  },
+  {
+    label: "UI/UX design",
+    body: "Interfaces that explain themselves. We design the whole experience, then build it pixel for pixel.",
+  },
+  {
+    label: "Payment systems",
+    body: "Gateways, wallets, subscriptions, and fraud tooling, wired in cleanly and tested for the cases that actually fail.",
+  },
+] as const;
 
-export const SERVICES_PAYMENTS = {
-  group: "Payments",
-  items: [
-    {
-      label: "Payment apps",
-      body: "Consumer and merchant payment apps, from first tap to settlement.",
-    },
-    {
-      label: "Gateway integration",
-      body: "Stripe, Adyen, Braintree, and the rest, wired in cleanly and tested for the cases that actually fail.",
-    },
-    {
-      label: "Digital wallets",
-      body: "Store value, send, receive, and pay. Wallet infrastructure built to clear compliance.",
-    },
-    {
-      label: "Subscriptions and billing",
-      body: "Plans, proration, invoices, retries, and dunning that do not leak revenue.",
-    },
-    {
-      label: "Fraud and risk",
-      body: "Detection, rules, and review tooling that stop bad transactions without punishing good ones.",
-    },
-    {
-      label: "POS and terminal",
-      body: "In store registers and terminals that stay in sync with everything online.",
-    },
-  ],
-} as const;
+export const PROMISES = [
+  {
+    label: "Within 24 hours",
+    body: "Landing pages briefed in the morning go live by the next day. Speed without the cut corners.",
+  },
+  {
+    label: "Animated, never generic",
+    body: "Every build gets intentional motion and a look that is yours, not a template someone else also bought.",
+  },
+  {
+    label: "Revisions until you are happy",
+    body: "We keep iterating and revising until it is right. No change request meter running in the background.",
+  },
+] as const;
 
 export const PROCESS_STEPS = [
   {
@@ -96,8 +90,8 @@ export const PROCESS_STEPS = [
 export const STATS = [
   { value: 184, suffix: "", label: "projects delivered" },
   { value: 76, suffix: "", label: "clients" },
-  { value: 9, suffix: "", label: "years building" },
-  { value: 2.4, prefix: "$", suffix: "B", label: "payments processed through systems we built", decimals: 1 },
+  { value: 4, suffix: "", label: "years building" },
+  { value: 24, suffix: "h", label: "from brief to first landing page live" },
 ] as const;
 
 export const TESTIMONIALS = [
@@ -162,7 +156,7 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: "About", href: "#premise" },
       { label: "Work", href: "#proof" },
-      { label: "Careers", href: "#start" },
+      { label: "Careers", href: "/careers" },
     ],
   },
   {

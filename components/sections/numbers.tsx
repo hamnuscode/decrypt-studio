@@ -23,12 +23,7 @@ export function ByTheNumbers() {
             <Reveal key={stat.label} delay={i * 0.08} className="bg-surface">
               <div className="h-full p-7">
                 <div className="font-display text-[clamp(2.6rem,6vw,3.6rem)] leading-none text-text">
-                  <CountUp
-                    value={stat.value}
-                    prefix={"prefix" in stat ? stat.prefix : ""}
-                    suffix={stat.suffix}
-                    decimals={"decimals" in stat ? stat.decimals : 0}
-                  />
+                  <CountUp value={stat.value} suffix={stat.suffix} />
                 </div>
                 <p className="mt-4 text-[14px] leading-relaxed text-muted">{stat.label}</p>
               </div>

@@ -2,18 +2,21 @@
 
 /* ──────────────────────────────────────────────────────────────
    DECRYPT · design tokens
-   Dark, cool, monospace-accented. Decode duotone: cipher → accent.
+   Light by default, dark via html.dark. Accent green + cipher indigo.
    ────────────────────────────────────────────────────────────── */
 :root {
-  --bg: #070809;        /* near black, slightly cool */
-  --surface: #0d0f12;   /* cards and panels */
-  --surface-2: #14171b; /* raised / hover */
-  --line: #20242b;      /* hairline borders */
-  --text: #eceeef;      /* primary text, warm white */
-  --muted: #868d96;     /* secondary text, labels */
-  --accent: #36f5a3;    /* decoded green */
-  --accent-dim: #1f7d57;
-  --cipher: #6e8bff;    /* encrypting blue */
+  --bg: #f4f5f2;        /* warm off-white */
+  --surface: #ffffff;   /* cards and panels */
+  --surface-2: #eceee8; /* raised / hover */
+  --line: #e1e3dc;      /* hairline borders */
+  --text: #0e1110;      /* near black */
+  --muted: #585e60;     /* secondary text, labels */
+  --accent: #0a9e68;    /* emerald, CTA + accents */
+  --accent-bright: #16d98c;
+  --cipher: #3f5be0;    /* indigo, decorative */
+
+  --ink-glyph: 88, 94, 96;   /* muted ink for the ambient canvas (light) */
+  --ink-accent: 10, 158, 104;
 
   --font-display: var(--font-clash), "Space Grotesk", system-ui, sans-serif;
   --font-body: var(--font-geist-sans), "Inter", system-ui, sans-serif;
@@ -24,6 +27,25 @@
 
   --maxw: 1200px;
   --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  color-scheme: light;
+}
+
+html.dark {
+  --bg: #070809;
+  --surface: #0d0f12;
+  --surface-2: #14171b;
+  --line: #20242b;
+  --text: #eceeef;
+  --muted: #868d96;
+  --accent: #36f5a3;
+  --accent-bright: #36f5a3;
+  --cipher: #6e8bff;
+
+  --ink-glyph: 134, 141, 150;
+  --ink-accent: 54, 245, 163;
+
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -65,18 +87,11 @@ body {
   letter-spacing: 0.01em;
   line-height: 1.6;
   overflow-x: hidden;
-}
-
-/* Hide native cursor only when the custom cursor is active (fine pointer) */
-body[data-cursor="on"],
-body[data-cursor="on"] a,
-body[data-cursor="on"] button,
-body[data-cursor="on"] [data-cursor="lock"] {
-  cursor: none;
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--accent) 30%, transparent);
+  background: color-mix(in oklab, var(--accent) 22%, transparent);
   color: var(--text);
 }
 
@@ -114,11 +129,7 @@ body[data-cursor="on"] [data-cursor="lock"] {
   background-size: 72px 72px;
 }
 
-/* The decode duotone */
-.glyph-cipher {
-  color: var(--cipher);
-  text-shadow: 0 0 12px color-mix(in oklab, var(--cipher) 55%, transparent);
-}
+/* accent word in headings */
 .glyph-accent {
   color: var(--accent);
 }
@@ -157,11 +168,41 @@ body[data-cursor="on"] [data-cursor="lock"] {
   border: 1px solid var(--line);
   position: relative;
   transition: border-color 0.4s var(--ease-out), background 0.4s var(--ease-out),
-    transform 0.4s var(--ease-out);
+    transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
 }
 .card:hover {
   border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
   background: var(--surface-2);
+}
+
+/* Marquee for the testimonials carousel */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 48s) linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+.marquee-viewport {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  .marquee-viewport {
+    overflow-x: auto;
+  }
+}
+
+/* Hide the Spline watermark if it renders as a link */
+a[href*="spline.design"] {
+  display: none !important;
 }
 
 /* Scrollbar */

@@ -10,7 +10,39 @@ import { TESTIMONIALS } from "@/lib/content";
   real on production.
 */
 
+function TestimonialCard({ t }: { t: (typeof TESTIMONIALS)[number] }) {
+  return (
+    <article
+      data-cursor="lock"
+      className="card flex h-full w-[330px] shrink-0 flex-col rounded-xl p-6 sm:w-[380px]"
+    >
+      <header className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+        <span className="font-mono text-[12px] text-accent">{t.date}</span>
+        <span className="text-muted">·</span>
+        <span className="font-mono text-[13px] text-text">{t.company}</span>
+      </header>
+      <p className="mt-1 font-mono text-[12px] text-muted">{t.project}</p>
+
+      <blockquote className="mt-5 flex-1 text-[15.5px] font-light leading-relaxed text-text">
+        &ldquo;{t.quote}&rdquo;
+      </blockquote>
+
+      <footer className="mt-6 flex items-center gap-3 border-t border-line pt-5">
+        <span className="flex h-9 w-9 items-center justify-center rounded border border-line bg-surface-2 font-mono text-[13px] text-muted">
+          {t.company.charAt(0)}
+        </span>
+        <span className="text-[13.5px] text-muted">
+          <span className="text-text">{t.person}</span>, {t.role}
+        </span>
+      </footer>
+    </article>
+  );
+}
+
 export function Proof() {
+  // duplicate the set so the marquee loops seamlessly (-50% == one full set)
+  const loop = [...TESTIMONIALS, ...TESTIMONIALS];
+
   return (
     <Section id="proof">
       <Container>
@@ -23,45 +55,30 @@ export function Proof() {
           accent="trusted"
           className="font-display mt-5 max-w-3xl text-[clamp(1.9rem,4.4vw,3rem)]"
         />
+      </Container>
 
-        <div className="mt-16 border-l border-line pl-6 sm:pl-10">
-          {TESTIMONIALS.map((t, i) => (
-            <Reveal key={t.company} delay={i * 0.05}>
-              <article className="group relative pb-14 last:pb-0">
-                {/* node */}
-                <span className="absolute -left-[31px] top-1.5 h-2.5 w-2.5 rounded-full border border-accent bg-bg transition-colors group-hover:bg-accent sm:-left-[47px]" />
+      {/* full-bleed auto-moving carousel */}
+      <div className="relative mt-14">
+        {/* edge fades */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-bg to-transparent sm:w-28" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-bg to-transparent sm:w-28" />
 
-                <header className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="font-mono text-[12px] text-accent">{t.date}</span>
-                  <span className="text-muted">·</span>
-                  <span className="font-mono text-[13px] text-text">{t.company}</span>
-                  <span className="text-muted">·</span>
-                  <span className="font-mono text-[12px] text-muted">{t.project}</span>
-                </header>
-
-                <blockquote className="mt-4 max-w-2xl text-[clamp(1.05rem,1.8vw,1.35rem)] font-light leading-relaxed text-text">
-                  &ldquo;{t.quote}&rdquo;
-                </blockquote>
-
-                <footer className="mt-4 flex items-center gap-3">
-                  {/* logo slot */}
-                  <span className="flex h-9 w-9 items-center justify-center rounded border border-line bg-surface font-mono text-[13px] text-muted">
-                    {t.company.charAt(0)}
-                  </span>
-                  <span className="text-[14px] text-muted">
-                    <span className="text-text">{t.person}</span>, {t.role}
-                  </span>
-                </footer>
-              </article>
-            </Reveal>
-          ))}
+        <div className="marquee-viewport">
+          <div
+            className="marquee-track gap-5 px-[var(--gutter)]"
+            style={{ ["--marquee-duration" as string]: "55s" }}
+          >
+            {loop.map((t, i) => (
+              <TestimonialCard key={`${t.company}-${i}`} t={t} />
+            ))}
+          </div>
         </div>
+      </div>
 
-        <Reveal>
-          <p className="mt-4 font-mono text-[11px] leading-relaxed text-muted/70">
-            {"// sample testimonials · replace with real quotes, names, and logos before launch"}
-          </p>
-        </Reveal>
+      <Container>
+        <p className="mt-8 font-mono text-[11px] leading-relaxed text-muted/70">
+          {"// sample testimonials · replace with real quotes, names, and logos before launch"}
+        </p>
       </Container>
     </Section>
   );

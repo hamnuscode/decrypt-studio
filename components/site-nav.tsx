@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Wordmark } from "./logo";
 import { Container } from "./primitives";
+import { ThemeToggle } from "./theme-toggle";
 import { NAV_LINKS } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -43,16 +44,19 @@ export function SiteNav() {
           ))}
         </nav>
 
-        <a
-          href="#start"
-          data-cursor="lock"
-          className="group inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 font-mono text-[13px] text-text transition-colors hover:border-accent/50 hover:bg-surface-2"
-        >
-          Start a project
-          <span className="text-accent transition-transform duration-300 group-hover:translate-x-0.5">
-            →
-          </span>
-        </a>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <a
+            href="#start"
+            data-cursor="lock"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 font-mono text-[13px] text-text transition-colors hover:border-accent/50 hover:bg-surface-2"
+          >
+            Start a project
+            <span className="text-accent transition-transform duration-300 group-hover:translate-x-0.5">
+              →
+            </span>
+          </a>
+        </div>
       </Container>
     </header>
   );

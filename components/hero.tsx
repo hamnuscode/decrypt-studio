@@ -14,7 +14,7 @@ const fade = {
   }),
 };
 
-const MICRO = ["apps & web", "ui/ux", "payments"];
+const MICRO = ["full stack apps", "animated sites", "24h landing pages"];
 
 export function Hero() {
   return (
@@ -31,7 +31,7 @@ export function Hero() {
               className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3.5 py-1.5"
             >
               <span className="kicker !tracking-[0.18em]">
-                <span className="text-accent">{"//"}</span> tempe, arizona · building since 2017
+                <span className="text-accent">{"//"}</span> tempe, arizona · building since 2022
               </span>
             </motion.div>
 
@@ -116,7 +116,7 @@ export function Hero() {
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
             className="relative"
           >
-            <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-line bg-surface/40 md:aspect-[4/5] lg:aspect-square">
+            <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-line bg-surface md:aspect-[4/5] lg:aspect-square">
               {/* status chip */}
               <div className="absolute left-4 top-4 z-20 inline-flex items-center gap-2 rounded-full border border-line bg-bg/70 px-3 py-1.5 backdrop-blur">
                 <span className="status-dot h-2 w-2 rounded-full bg-accent" />

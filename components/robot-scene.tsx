@@ -109,6 +109,12 @@ export function RobotScene({ className }: { className?: string }) {
             </div>
           </Suspense>
         )}
+
+        {/* mask over the "Built with Spline" watermark (matches the panel) */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute bottom-0 right-0 z-20 h-9 w-36 rounded-tl-lg bg-surface"
+        />
       </div>
     </div>
   );
