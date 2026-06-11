@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Decrypt · One Page Site
 
-## Getting Started
+> We decode what others cannot.
 
-First, run the development server:
+A single page marketing site for **Decrypt**, a product studio in Tempe, Arizona that builds apps, websites, UI/UX, and payment systems. Payments is the specialty.
+
+Dark, monospace-accented, with a signature **decryption resolve** effect: text mounts as ciphertext (cipher blue) and resolves into plaintext (decoded green).
+
+## Stack
+
+- **Next.js 16** (App Router, TypeScript, Turbopack)
+- **Tailwind CSS v4** with CSS-variable design tokens
+- **Motion** (Framer Motion) for whileInView reveals and the orchestrated hero load
+- Custom **useScramble** hook for the decode signature (no library)
+- **Lenis** smooth scroll, gated behind reduced motion / coarse pointer
+- **@splinetool/react-spline** for the interactive 3D robot (lazy loaded, poster fallback)
+- **Resend** for the contact form email
+- Self-hosted **Clash Display** (display), **Geist** (body), **JetBrains Mono** (utility)
+
+## Signature & accessibility
+
+- The hero headline and every section header run the decode effect (hero on load, sections once on scroll-in).
+- Custom magnetic bracket-reticle cursor, disabled on touch and reduced motion.
+- Ambient drifting-glyph canvas background, frozen under reduced motion.
+- prefers-reduced-motion settles all text instantly, freezes the background, disables cursor magnetism and Lenis, and renders the robot as a static poster.
+- Only transform and opacity are animated. Real labels, visible focus rings, AA contrast.
+
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev      # http://localhost:3000
+pnpm build    # production build
+pnpm lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Contact form email (Resend)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The form posts to app/api/contact/route.ts, which emails the brief to hamnan03@gmail.com.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set environment variables (see .env.example):
 
-## Learn More
+```
+RESEND_API_KEY=re_xxx
+RESEND_FROM=Decrypt <hello@yourdomain.com>   # optional; defaults to the Resend test sender
+```
 
-To learn more about Next.js, take a look at the following resources:
+Without a key the route validates, logs the submission server-side, and returns ok so local development works. For production, add a verified sending domain in Resend and set RESEND_FROM.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes before launch
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Testimonials in the Proof section are sample placeholders.** Replace every quote, name, company, and logo with genuine ones before going live.
+- Metrics (184 projects, 76 clients, 9 years, $2.4B processed) are illustrative. Replace with real figures.
+- The copy follows one hard rule: no em dashes and no en dashes. Use the middle dot, slashes, commas, and the word "to" for ranges.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Hero robot component sourced via the 21st.dev Magic MCP (Interactive 3D Robot / Spline Scene). Design follows the distinctive-frontend system.

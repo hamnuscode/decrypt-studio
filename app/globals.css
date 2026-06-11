@@ -1,26 +1,171 @@
 @import "tailwindcss";
 
+/* ──────────────────────────────────────────────────────────────
+   DECRYPT · design tokens
+   Dark, cool, monospace-accented. Decode duotone: cipher → accent.
+   ────────────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #070809;        /* near black, slightly cool */
+  --surface: #0d0f12;   /* cards and panels */
+  --surface-2: #14171b; /* raised / hover */
+  --line: #20242b;      /* hairline borders */
+  --text: #eceeef;      /* primary text, warm white */
+  --muted: #868d96;     /* secondary text, labels */
+  --accent: #36f5a3;    /* decoded green */
+  --accent-dim: #1f7d57;
+  --cipher: #6e8bff;    /* encrypting blue */
+
+  --font-display: var(--font-clash), "Space Grotesk", system-ui, sans-serif;
+  --font-body: var(--font-geist-sans), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --maxw: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-cipher: var(--cipher);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+  overflow-x: hidden;
 }
+
+/* Hide native cursor only when the custom cursor is active (fine pointer) */
+body[data-cursor="on"],
+body[data-cursor="on"] a,
+body[data-cursor="on"] button,
+body[data-cursor="on"] [data-cursor="lock"] {
+  cursor: none;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 30%, transparent);
+  color: var(--text);
+}
+
+/* Typography primitives */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 1.4vw, 0.78rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Visible keyboard focus everywhere */
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Hairline grid utility */
+.grid-lines {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* The decode duotone */
+.glyph-cipher {
+  color: var(--cipher);
+  text-shadow: 0 0 12px color-mix(in oklab, var(--cipher) 55%, transparent);
+}
+.glyph-accent {
+  color: var(--accent);
+}
+
+/* Blinking terminal cursor */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.95em;
+  margin-left: 0.14em;
+  translate: 0 0.1em;
+  background: var(--accent);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+/* Pulsing status dot */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.82); }
+}
+.status-dot {
+  animation: pulse-dot 1.8s var(--ease-in-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret, .status-dot { animation: none; }
+}
+
+/* Card with hover sweep */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  position: relative;
+  transition: border-color 0.4s var(--ease-out), background 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out);
+}
+.card:hover {
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
+  background: var(--surface-2);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--line); }
+::-webkit-scrollbar-thumb:hover { background: var(--surface-2); }
