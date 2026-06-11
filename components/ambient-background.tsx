@@ -28,11 +28,13 @@ export function AmbientBackground() {
     let dpr = 1;
     let inkGlyph = "88, 94, 96";
     let inkAccent = "10, 158, 104";
+    let mult = 1.9; // light mode reads too white; push the texture up
 
     const readColors = () => {
       const s = getComputedStyle(document.documentElement);
       inkGlyph = s.getPropertyValue("--ink-glyph").trim() || inkGlyph;
       inkAccent = s.getPropertyValue("--ink-accent").trim() || inkAccent;
+      mult = document.documentElement.classList.contains("dark") ? 1 : 1.9;
     };
 
     type Cell = { x: number; y: number; ch: string; a: number; accent: boolean; phase: number };
@@ -85,8 +87,8 @@ export function AmbientBackground() {
           cell.accent = false;
         }
         ctx.fillStyle = cell.accent
-          ? `rgba(${inkAccent}, ${Math.min(cell.a * 4.5, 0.5)})`
-          : `rgba(${inkGlyph}, ${cell.a})`;
+          ? `rgba(${inkAccent}, ${Math.min(cell.a * 4.5 * mult, 0.7)})`
+          : `rgba(${inkGlyph}, ${cell.a * mult})`;
         ctx.fillText(cell.ch, cell.x, cell.y + Math.sin(frame * 0.006 + cell.phase * 6) * 2);
       }
       frame++;
@@ -132,12 +134,39 @@ export function AmbientBackground() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div className="grid-lines absolute inset-0 opacity-60" />
+      {/* drifting color blobs (stronger in light so it is not too white) */}
+      <div
+        className="blob"
+        style={{
+          top: "-12%",
+          left: "-8%",
+          width: "55vw",
+          height: "55vw",
+          animation: "blob-a 26s var(--ease-in-out) infinite",
+          background:
+            "radial-gradient(circle, color-mix(in oklab, var(--accent) 22%, transparent) 0%, transparent 65%)",
+          opacity: 0.55,
+        }}
+      />
+      <div
+        className="blob"
+        style={{
+          bottom: "-15%",
+          right: "-10%",
+          width: "60vw",
+          height: "60vw",
+          animation: "blob-b 32s var(--ease-in-out) infinite",
+          background:
+            "radial-gradient(circle, color-mix(in oklab, var(--cipher) 18%, transparent) 0%, transparent 65%)",
+          opacity: 0.5,
+        }}
+      />
+      <div className="grid-lines absolute inset-0 opacity-70" />
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(120% 80% at 50% 0%, transparent 0%, transparent 55%, var(--bg) 100%)",
+            "radial-gradient(120% 80% at 50% 0%, transparent 0%, transparent 50%, var(--bg) 100%)",
         }}
       />
       <div

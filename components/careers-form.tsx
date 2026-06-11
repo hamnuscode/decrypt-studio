@@ -196,7 +196,7 @@ export function CareersForm() {
           type="submit"
           disabled={status === "sending"}
           data-cursor="lock"
-          className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 font-mono text-[14px] font-medium text-bg transition-transform duration-300 hover:scale-[1.01] disabled:opacity-60"
+          className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 font-mono text-[14px] font-medium text-bg transition-[filter] duration-300 hover:brightness-110 disabled:opacity-60"
         >
           {status === "sending" ? (
             <span>sending…</span>

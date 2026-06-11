@@ -39,7 +39,10 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn("relative scroll-mt-20 py-[clamp(4.5rem,11vw,9rem)]", className)}
+      className={cn(
+        "relative scroll-mt-[76px] pt-[clamp(2.75rem,5vw,4rem)] pb-[clamp(4rem,9vw,7rem)]",
+        className
+      )}
     >
       {children}
     </section>

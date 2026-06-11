@@ -1,6 +1,7 @@
 import { Container, Kicker, Section } from "../primitives";
 import { DecryptText } from "../decrypt-text";
 import { Reveal } from "../reveal";
+import { TiltCard } from "../tilt-card";
 import { PREMISE_POINTS } from "@/lib/content";
 
 export function Premise() {
@@ -25,22 +26,18 @@ export function Premise() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
+        <div className="mt-14 grid gap-5 sm:grid-cols-3">
           {PREMISE_POINTS.map((point, i) => (
-            <Reveal key={point.label} delay={i * 0.08} className="bg-surface">
-              <div className="group h-full p-7 transition-colors hover:bg-surface-2" data-cursor="lock">
-                <span className="font-mono text-xs text-accent">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <DecryptText
-                  as="h3"
-                  text={point.label}
-                  trigger="hover"
-                  className="font-display mt-4 block text-lg text-text"
-                  options={{ speed: 22, stepPerChar: 1 }}
-                />
-                <p className="mt-3 text-[15px] leading-relaxed text-muted">{point.body}</p>
-              </div>
+            <Reveal key={point.label} delay={i * 0.08}>
+              <TiltCard className="h-full">
+                <div className="card group h-full rounded-xl p-7">
+                  <span className="font-mono text-xs text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="font-display mt-4 text-lg text-text">{point.label}</h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-muted">{point.body}</p>
+                </div>
+              </TiltCard>
             </Reveal>
           ))}
         </div>

@@ -40,7 +40,7 @@ function RobotPoster({ label = "decoder" }: { label?: string }) {
           <line x1="100" y1="158" x2="128" y2="158" stroke="var(--muted)" strokeWidth="2" opacity="0.4" />
         </svg>
       </div>
-      <span className="absolute bottom-4 left-1/2 -translate-x-1/2 font-mono text-[11px] tracking-[0.2em] text-muted uppercase">
+      <span className="absolute bottom-4 left-1/2 -translate-x-1/2 font-mono text-[11px] tracking-[0.2em] text-white/40 uppercase">
         {label} · standby
       </span>
     </div>
@@ -110,10 +110,16 @@ export function RobotScene({ className }: { className?: string }) {
           </Suspense>
         )}
 
-        {/* mask over the "Built with Spline" watermark (matches the panel) */}
+        {/* mask over the "Built with Spline" watermark — the badge is painted on
+            the WebGL canvas (not DOM), so we cover it with a fade that blends
+            into the dark panel. */}
         <span
           aria-hidden
-          className="pointer-events-none absolute bottom-0 right-0 z-20 h-9 w-36 rounded-tl-lg bg-surface"
+          className="pointer-events-none absolute bottom-0 right-0 z-20 h-20 w-56"
+          style={{
+            background:
+              "radial-gradient(120% 120% at 100% 100%, #070710 0%, #070710 42%, transparent 78%)",
+          }}
         />
       </div>
     </div>

@@ -75,7 +75,7 @@ export function Hero() {
               <a
                 href="#start"
                 data-cursor="lock"
-                className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-mono text-[14px] font-medium text-bg transition-transform duration-300 hover:scale-[1.02]"
+                className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-mono text-[14px] font-medium text-bg shadow-[0_8px_24px_-10px_color-mix(in_oklab,var(--accent)_70%,transparent)] transition-[filter,box-shadow] duration-300 hover:brightness-110"
               >
                 Start a project
                 <span className="transition-transform duration-300 group-hover:translate-x-1">
@@ -116,7 +116,7 @@ export function Hero() {
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
             className="relative"
           >
-            <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-line bg-surface md:aspect-[4/5] lg:aspect-square">
+            <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-line bg-[#070710] [background-image:radial-gradient(120%_90%_at_50%_0%,#171432_0%,#070710_60%)] md:aspect-[4/5] lg:aspect-square">
               {/* status chip */}
               <div className="absolute left-4 top-4 z-20 inline-flex items-center gap-2 rounded-full border border-line bg-bg/70 px-3 py-1.5 backdrop-blur">
                 <span className="status-dot h-2 w-2 rounded-full bg-accent" />

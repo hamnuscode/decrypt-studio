@@ -41,7 +41,7 @@ export function SmoothScroll() {
       const el = document.querySelector(id);
       if (el) {
         e.preventDefault();
-        lenis.scrollTo(el as HTMLElement, { offset: -72 });
+        lenis.scrollTo(el as HTMLElement, { offset: -76 });
       }
     };
     document.addEventListener("click", onClick);

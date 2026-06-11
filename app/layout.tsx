@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { clashDisplay, geistSans, jetbrainsMono } from "./fonts";
-import { CustomCursor } from "@/components/custom-cursor";
 import { AmbientBackground } from "@/components/ambient-background";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import "./globals.css";
@@ -66,7 +65,6 @@ export default function RootLayout({
       <body>
         <SmoothScroll />
         <AmbientBackground />
-        <CustomCursor />
         {children}
       </body>
     </html>

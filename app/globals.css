@@ -175,6 +175,64 @@ body {
   background: var(--surface-2);
 }
 
+/* Glassmorphism */
+.glass {
+  background: color-mix(in oklab, var(--surface) 55%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--text) 8%, transparent);
+}
+
+/* 3D tilt card lift */
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.tilt-card .tilt-inner {
+  transition: box-shadow 0.4s var(--ease-out);
+}
+.tilt-card:hover .tilt-inner {
+  box-shadow:
+    0 22px 50px -22px color-mix(in oklab, var(--accent) 26%, transparent),
+    0 10px 28px -18px rgba(0, 0, 0, 0.35);
+}
+
+/* Drifting ambient blobs (transform only) */
+@keyframes blob-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, 4vh, 0) scale(1.12); }
+}
+@keyframes blob-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50% { transform: translate3d(-7vw, -5vh, 0) scale(0.92); }
+}
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  will-change: transform;
+}
+/* keep the blobs subtle in dark mode (overrides inline opacity) */
+html.dark .blob {
+  opacity: 0.3 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob { animation: none !important; }
+}
+
+/* 3D wireframe cube (intentional 3D motif) */
+@keyframes spin3d {
+  from { transform: rotateX(-22deg) rotateY(0deg); }
+  to { transform: rotateX(-22deg) rotateY(360deg); }
+}
+.cube3d {
+  transform-style: preserve-3d;
+  animation: spin3d 22s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cube3d { animation: none; transform: rotateX(-22deg) rotateY(-32deg); }
+}
+
 /* Marquee for the testimonials carousel */
 @keyframes marquee {
   from { transform: translateX(0); }
