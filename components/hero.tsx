@@ -18,7 +18,10 @@ const MICRO = ["full stack apps", "animated sites", "24h landing pages"];
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-28 md:pt-32">
+    <section
+      id="top"
+      className="relative overflow-hidden pt-28 pb-[clamp(5rem,12vw,9rem)] md:pt-32"
+    >
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
           {/* left column */}

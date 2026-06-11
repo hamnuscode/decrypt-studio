@@ -111,14 +111,14 @@ export function RobotScene({ className }: { className?: string }) {
         )}
 
         {/* mask over the "Built with Spline" watermark — the badge is painted on
-            the WebGL canvas (not DOM), so we cover it with a fade that blends
-            into the dark panel. */}
+            the WebGL canvas (not DOM), so we cover it with a solid corner that
+            fades into the dark panel. */}
         <span
           aria-hidden
-          className="pointer-events-none absolute bottom-0 right-0 z-20 h-20 w-56"
+          className="pointer-events-none absolute bottom-0 right-0 z-20 h-28 w-72"
           style={{
             background:
-              "radial-gradient(120% 120% at 100% 100%, #070710 0%, #070710 42%, transparent 78%)",
+              "linear-gradient(to top left, #070710 0%, #070710 58%, transparent 86%)",
           }}
         />
       </div>
